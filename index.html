@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herrscher 1000–1300</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f4f4}
+.controls{position:sticky;top:0;background:white;padding:10px;box-shadow:0 1px 4px #999}
+#slider,#year{width:100%}
+#yl{font-size:30px;font-weight:bold}
+.section{margin:6px;padding:8px;border-radius:10px}
+.Frankreich{background:#cfe2ff}
+.England{background:#f4cccc}
+.HRR{background:#d9ead3}
+.Päpste{background:#ead1dc}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.left,.right{width:70px;text-align:center;font-weight:bold}
+.barwrap{flex:1}
+.bar{height:24px;border:1px solid #333;display:flex;background:#fff}
+.done{background:#444}
+.todo{background:#ddd}
+.label{font-size:12px}
+@media(max-width:768px){
+.row{flex-direction:column;align-items:stretch}
+.left,.right{width:100%}
+.label{font-size:15px}
+.bar{height:28px}
+}
+</style></head><body>
+<div class="controls">
+<div>Jahr: <span id="yl">1000</span></div>
+<input type="range" id="slider" min="1000" max="1300" value="1000">
+<input type="number" id="year" min="1000" max="1300" value="1000">
+</div>
+<div id="out"></div>
+<script>
+const data={"Frankreich": [{"name": "Robert II. der Fromme", "start": 996.0, "end": 1031.0, "dynasty": "Kapetinger", "civil": ""}, {"name": "Heinrich I.", "start": 1031.0, "end": 1060.0, "dynasty": "Kapetinger", "civil": ""}, {"name": "Philipp I.", "start": 1060.0, "end": 1108.0, "dynasty": "Kapetinger", "civil": ""}, {"name": "Ludwig VI. der Dicke", "start": 1108.0, "end": 1137.0, "dynasty": "Kapetinger", "civil": ""}, {"name": "Ludwig VII. der Jüngere", "start": 1137.0, "end": 1180.0, "dynasty": "Kapetinger", "civil": ""}, {"name": "Philipp II. August", "start": 1180.0, "end": 1223.0, "dynasty": "Kapetinger", "civil": ""}, {"name": "Ludwig VIII. der Löwe", "start": 1223.0, "end": 1226.0, "dynasty": "Kapetinger", "civil": ""}, {"name": "Ludwig IX. der Heilige", "start": 1226.0, "end": 1270.0, "dynasty": "Kapetinger", "civil": ""}, {"name": "Philipp III. der Kühne", "start": 1270.0, "end": 1285.0, "dynasty": "Kapetinger", "civil": ""}, {"name": "Philipp IV. der Schöne", "start": 1285.0, "end": 1314.0, "dynasty": "Kapetinger", "civil": ""}], "England": [{"name": "Æthelred II. der Unberatene", "start": 978.0, "end": 1013.0, "dynasty": "Haus Wessex", "civil": ""}, {"name": "Sven Gabelbart", "start": 1013.0, "end": 1014.0, "dynasty": "Jelling-Dynastie", "civil": ""}, {"name": "Æthelred II. der Unberatene", "start": 1014.0, "end": 1016.0, "dynasty": "Haus Wessex", "civil": ""}, {"name": "Edmund II. Eisenseite", "start": 1016.0, "end": 1016.0, "dynasty": "Haus Wessex", "civil": ""}, {"name": "Knut der Große", "start": 1016.0, "end": 1035.0, "dynasty": "Jelling-Dynastie", "civil": ""}, {"name": "Harald I. Hasenfuß", "start": 1035.0, "end": 1040.0, "dynasty": "Jelling-Dynastie", "civil": ""}, {"name": "Hardiknut", "start": 1040.0, "end": 1042.0, "dynasty": "Jelling-Dynastie", "civil": ""}, {"name": "Eduard der Bekenner", "start": 1042.0, "end": 1066.0, "dynasty": "Haus Wessex", "civil": ""}, {"name": "Harald II. Godwinson", "start": 1066.0, "end": 1066.0, "dynasty": "Haus Godwin", "civil": ""}, {"name": "Wilhelm I. der Eroberer", "start": 1066.0, "end": 1087.0, "dynasty": "Normannische Dynastie", "civil": ""}, {"name": "Wilhelm II. Rufus", "start": 1087.0, "end": 1100.0, "dynasty": "Normannische Dynastie", "civil": ""}, {"name": "Heinrich I. Beauclerc", "start": 1100.0, "end": 1135.0, "dynasty": "Normannische Dynastie", "civil": ""}, {"name": "Stephan von Blois", "start": 1135.0, "end": 1141.0, "dynasty": "Haus Blois", "civil": ""}, {"name": "Matilda (Gegenherrscherin)", "start": 1141.0, "end": 1141.0, "dynasty": "Normannische Dynastie", "civil": ""}, {"name": "Stephan von Blois", "start": 1141.0, "end": 1154.0, "dynasty": "Haus Blois", "civil": ""}, {"name": "Heinrich II.", "start": 1154.0, "end": 1189.0, "dynasty": "Plantagenet", "civil": ""}, {"name": "Richard I. Löwenherz", "start": 1189.0, "end": 1199.0, "dynasty": "Plantagenet", "civil": ""}, {"name": "Johann Ohneland", "start": 1199.0, "end": 1216.0, "dynasty": "Plantagenet", "civil": ""}, {"name": "Heinrich III.", "start": 1216.0, "end": 1272.0, "dynasty": "Plantagenet", "civil": ""}, {"name": "Eduard I.", "start": 1272.0, "end": 1307.0, "dynasty": "Plantagenet", "civil": ""}], "HRR": [{"name": "Otto III.", "start": 983.0, "end": 1002.0, "dynasty": "Ottonen", "civil": ""}, {"name": "Heinrich II.", "start": 1002.0, "end": 1024.0, "dynasty": "Ottonen", "civil": ""}, {"name": "Konrad II.", "start": 1024.0, "end": 1039.0, "dynasty": "Salier", "civil": ""}, {"name": "Heinrich III.", "start": 1039.0, "end": 1056.0, "dynasty": "Salier", "civil": ""}, {"name": "Heinrich IV.", "start": 1056.0, "end": 1106.0, "dynasty": "Salier", "civil": ""}, {"name": "Rudolf von Rheinfelden (Gegenkönig)", "start": 1077.0, "end": 1080.0, "dynasty": "Rheinfelder", "civil": ""}, {"name": "Hermann von Salm (Gegenkönig)", "start": 1081.0, "end": 1088.0, "dynasty": "Luxemburger", "civil": ""}, {"name": "Heinrich V.", "start": 1106.0, "end": 1125.0, "dynasty": "Salier", "civil": ""}, {"name": "Lothar III.", "start": 1125.0, "end": 1137.0, "dynasty": "Supplinburger", "civil": ""}, {"name": "Konrad III.", "start": 1138.0, "end": 1152.0, "dynasty": "Staufer", "civil": ""}, {"name": "Friedrich I. Barbarossa", "start": 1152.0, "end": 1190.0, "dynasty": "Staufer", "civil": ""}, {"name": "Heinrich VI.", "start": 1190.0, "end": 1197.0, "dynasty": "Staufer", "civil": ""}, {"name": "Philipp von Schwaben", "start": 1198.0, "end": 1208.0, "dynasty": "Staufer", "civil": ""}, {"name": "Otto IV. (Gegenkönig, später anerkannt)", "start": 1198.0, "end": 1218.0, "dynasty": "Welfen", "civil": ""}, {"name": "Friedrich II.", "start": 1212.0, "end": 1250.0, "dynasty": "Staufer", "civil": ""}, {"name": "Heinrich (VII.) Mitkönig", "start": 1220.0, "end": 1235.0, "dynasty": "Staufer", "civil": ""}, {"name": "Heinrich Raspe (Gegenkönig)", "start": 1246.0, "end": 1247.0, "dynasty": "Ludowinger", "civil": ""}, {"name": "Wilhelm von Holland (Gegenkönig, später anerkannt)", "start": 1247.0, "end": 1256.0, "dynasty": "Haus Holland", "civil": ""}, {"name": "Konrad IV.", "start": 1250.0, "end": 1254.0, "dynasty": "Staufer", "civil": ""}, {"name": "Richard von Cornwall", "start": 1257.0, "end": 1272.0, "dynasty": "Plantagenet", "civil": ""}, {"name": "Alfons X. (Gegenkönig)", "start": 1257.0, "end": 1275.0, "dynasty": "Haus Kastilien", "civil": ""}, {"name": "Rudolf I. von Habsburg", "start": 1273.0, "end": 1291.0, "dynasty": "Habsburger", "civil": ""}, {"name": "Adolf von Nassau", "start": 1292.0, "end": 1298.0, "dynasty": "Haus Nassau", "civil": ""}, {"name": "Albrecht I.", "start": 1298.0, "end": 1308.0, "dynasty": "Habsburger", "civil": ""}], "Päpste": [{"name": "Silvester II.", "start": 999.0, "end": 1003.0, "dynasty": "Haus Aurillac", "civil": ""}, {"name": "Johannes XVII.", "start": 1003.0, "end": 1003.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Johannes XVIII.", "start": 1003.0, "end": 1009.0, "dynasty": "Familie Crescentier", "civil": ""}, {"name": "Sergius IV.", "start": 1009.0, "end": 1012.0, "dynasty": "Familie Buccaporci", "civil": ""}, {"name": "Benedikt VIII.", "start": 1012.0, "end": 1024.0, "dynasty": "Tusculaner", "civil": ""}, {"name": "Johannes XIX.", "start": 1024.0, "end": 1032.0, "dynasty": "Tusculaner", "civil": ""}, {"name": "Benedikt IX.", "start": 1032.0, "end": 1044.0, "dynasty": "Tusculaner", "civil": ""}, {"name": "Silvester III. (Gegenpapst)", "start": 1045.0, "end": 1045.0, "dynasty": "Crescentier", "civil": ""}, {"name": "Benedikt IX.", "start": 1045.0, "end": 1045.0, "dynasty": "Tusculaner", "civil": ""}, {"name": "Gregor VI.", "start": 1045.0, "end": 1046.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Klemens II.", "start": 1046.0, "end": 1047.0, "dynasty": "Salianer Umfeld", "civil": ""}, {"name": "Benedikt IX.", "start": 1047.0, "end": 1048.0, "dynasty": "Tusculaner", "civil": ""}, {"name": "Damasus II.", "start": 1048.0, "end": 1048.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Leo IX.", "start": 1049.0, "end": 1054.0, "dynasty": "Elsass", "civil": ""}, {"name": "Viktor II.", "start": 1055.0, "end": 1057.0, "dynasty": "Grafen von Calw", "civil": ""}, {"name": "Stephan IX.", "start": 1057.0, "end": 1058.0, "dynasty": "Herzöge von Lothringen", "civil": ""}, {"name": "Nikolaus II.", "start": 1058.0, "end": 1061.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Alexander II.", "start": 1061.0, "end": 1073.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Gregor VII.", "start": 1073.0, "end": 1085.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Viktor III.", "start": 1086.0, "end": 1087.0, "dynasty": "Fürsten von Benevent", "civil": ""}, {"name": "Urban II.", "start": 1088.0, "end": 1099.0, "dynasty": "Haus Châtillon", "civil": ""}, {"name": "Paschalis II.", "start": 1099.0, "end": 1118.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Gelasius II.", "start": 1118.0, "end": 1119.0, "dynasty": "Caetani", "civil": ""}, {"name": "Kalixt II.", "start": 1119.0, "end": 1124.0, "dynasty": "Haus Burgund-Ivrea", "civil": ""}, {"name": "Honorius II.", "start": 1124.0, "end": 1130.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Innozenz II.", "start": 1130.0, "end": 1143.0, "dynasty": "Papareschi", "civil": ""}, {"name": "Coelestin II.", "start": 1143.0, "end": 1144.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Lucius II.", "start": 1144.0, "end": 1145.0, "dynasty": "Bologneser Adel", "civil": ""}, {"name": "Eugen III.", "start": 1145.0, "end": 1153.0, "dynasty": "Zisterzienser", "civil": ""}, {"name": "Anastasius IV.", "start": 1153.0, "end": 1154.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Hadrian IV.", "start": 1154.0, "end": 1159.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Alexander III.", "start": 1159.0, "end": 1181.0, "dynasty": "Bandinelli", "civil": ""}, {"name": "Lucius III.", "start": 1181.0, "end": 1185.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Urban III.", "start": 1185.0, "end": 1187.0, "dynasty": "Crivelli", "civil": ""}, {"name": "Gregor VIII.", "start": 1187.0, "end": 1187.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Klemens III.", "start": 1187.0, "end": 1191.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Coelestin III.", "start": 1191.0, "end": 1198.0, "dynasty": "Orsini", "civil": ""}, {"name": "Innozenz III.", "start": 1198.0, "end": 1216.0, "dynasty": "Conti", "civil": ""}, {"name": "Honorius III.", "start": 1216.0, "end": 1227.0, "dynasty": "Savelli", "civil": ""}, {"name": "Gregor IX.", "start": 1227.0, "end": 1241.0, "dynasty": "Conti", "civil": ""}, {"name": "Coelestin IV.", "start": 1241.0, "end": 1241.0, "dynasty": "Castiglione", "civil": ""}, {"name": "Innozenz IV.", "start": 1243.0, "end": 1254.0, "dynasty": "Fieschi", "civil": ""}, {"name": "Alexander IV.", "start": 1254.0, "end": 1261.0, "dynasty": "Conti", "civil": ""}, {"name": "Urban IV.", "start": 1261.0, "end": 1264.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Klemens IV.", "start": 1265.0, "end": 1268.0, "dynasty": "Haus Foucois", "civil": ""}, {"name": "Gregor X.", "start": 1271.0, "end": 1276.0, "dynasty": "Visconti", "civil": ""}, {"name": "Innozenz V.", "start": 1276.0, "end": 1276.0, "dynasty": "Dominikaner", "civil": ""}, {"name": "Hadrian V.", "start": 1276.0, "end": 1276.0, "dynasty": "Fieschi", "civil": ""}, {"name": "Johannes XXI.", "start": 1276.0, "end": 1277.0, "dynasty": "unbekannt", "civil": ""}, {"name": "Nikolaus III.", "start": 1277.0, "end": 1280.0, "dynasty": "Orsini", "civil": ""}, {"name": "Martin IV.", "start": 1281.0, "end": 1285.0, "dynasty": "französischer Adel", "civil": ""}, {"name": "Honorius IV.", "start": 1285.0, "end": 1287.0, "dynasty": "Savelli", "civil": ""}, {"name": "Nikolaus IV.", "start": 1288.0, "end": 1292.0, "dynasty": "Franziskaner", "civil": ""}, {"name": "Coelestin V.", "start": 1294.0, "end": 1294.0, "dynasty": "Celestiner", "civil": ""}, {"name": "Bonifatius VIII.", "start": 1294.0, "end": 1303.0, "dynasty": "Caetani", "civil": ""}]};
+function render(y){
+yl.textContent=y; slider.value=y; year.value=y;
+let html='';
+for(const group in data){
+ html+=`<div class="section ${group}"><h3>${group}</h3>`;
+ const matches=data[group].filter(p=>y>=p.start && y<=p.end);
+ if(matches.length===0) html+='<p>Keine Einträge</p>';
+ matches.forEach(p=>{
+  const total=Math.max(1,p.end-p.start);
+  const served=Math.max(0,y-p.start);
+  const remain=Math.max(0,p.end-y);
+  const done=(served/total)*100;
+  html+=`<div class="row">
+  <div class="left">${served.toFixed(0)} J.</div>
+  <div class="barwrap">
+    <div class="bar">
+      <div class="done" style="width:${done}%"></div>
+      <div class="todo" style="width:${100-done}%"></div>
+    </div>
+    <div class="label"><b>${p.name}</b>
+    ${p.dynasty?(' | '+p.dynasty):''}
+    ${p.civil?(' | '+p.civil):''}
+    (${p.start}–${p.end})</div>
+  </div>
+  <div class="right">${remain.toFixed(0)} J.</div>
+  </div>`;
+ });
+ html+='</div>';
+}
+out.innerHTML=html;
+}
+slider.oninput=e=>render(+e.target.value);
+year.oninput=e=>{let y=+e.target.value;if(y>=1000&&y<=1300)render(y);}
+render(1000);
+</script></body></html>
